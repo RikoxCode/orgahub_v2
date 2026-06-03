@@ -1,0 +1,27 @@
+{
+  "name": "orgahub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Orgahub – Digitales Musikvereins-Management (Prototyp)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/frontend",
+    "build": "npm run build --workspace apps/frontend",
+    "preview": "npm run preview --workspace apps/frontend",
+    "lint": "npm run lint --workspace apps/frontend",
+
+    "supabase:start": "npx supabase start",
+    "supabase:stop": "npx supabase stop",
+    "supabase:status": "npx supabase status",
+    "supabase:reset": "npx supabase db reset",
+    "supabase:studio": "npx supabase status -o env | grep STUDIO",
+
+    "setup": "npm install",
+    "start": "npm run supabase:start && npm run dev"
+  },
+  "devDependencies": {
+    "supabase": "^2.104.0"
+  }
+}
