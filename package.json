@@ -12,6 +12,11 @@
     "preview": "npm run preview --workspace apps/frontend",
     "lint": "npm run lint --workspace apps/frontend",
 
+    "frontend:dev": "npm run dev --workspace apps/frontend",
+    "frontend:build": "npm run build --workspace apps/frontend",
+    "frontend:preview": "npm run preview --workspace apps/frontend",
+    "frontend:lint": "npm run lint --workspace apps/frontend",
+
     "supabase:start": "npx supabase start",
     "supabase:stop": "npx supabase stop",
     "supabase:status": "npx supabase status",

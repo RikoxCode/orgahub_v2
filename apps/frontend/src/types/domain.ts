@@ -25,6 +25,12 @@ export interface Member {
   email: string;
   role: AppRole;
   primary_instrument: Instrument;
+  /**
+   * Aufnahme-Status:
+   *  - false: hat sich registriert, wartet auf Freischaltung durch Vorstand/MuKo
+   *  - true:  vollwertiges, aktives Mitglied mit App-Zugriff
+   */
+  active: boolean;
   joined_at: string; // ISO-Datum
   created_at: string;
 }
@@ -108,3 +114,10 @@ export const canManageArchive = (role: AppRole): boolean =>
 
 /** Nur der Vorstand darf Mitglieder verwalten. */
 export const canManageMembers = (role: AppRole): boolean => role === "vorstand";
+
+/**
+ * Wer darf neu registrierte Mitglieder aufnehmen/freischalten (active setzen)?
+ * Laut Konzept: Vorstand sowie MuKo/Dirigent.
+ */
+export const canActivateMembers = (role: AppRole): boolean =>
+  role === "vorstand" || canManageArchive(role);

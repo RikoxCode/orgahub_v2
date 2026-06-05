@@ -30,11 +30,26 @@ enabled = true
 site_url = "http://localhost:5173"
 additional_redirect_urls = ["http://localhost:5173"]
 jwt_expiry = 3600
+# Selbst-Registrierung neuer Mitglieder ist aktiv (siehe RegisterPage im Frontend).
 enable_signup = true
 
 [auth.email]
 enable_signup = true
-enable_confirmations = false
+# -----------------------------------------------------------------------------
+#  E-Mail-Verifizierung – umgebungsgesteuert.
+# -----------------------------------------------------------------------------
+#  Der Wert wird aus der Umgebungsvariable SUPABASE_AUTH_ENABLE_CONFIRMATIONS
+#  gelesen (Datei: supabase/.env, siehe supabase/.env.example).
+#
+#    - dev                -> "false"  (KEINE Verifizierung, sofortiger Zugang)
+#    - entw | intg | prod -> "true"   (E-Mail muss bestätigt werden)
+#
+#  Lokal landen Bestätigungs-Mails im Mailpit-Postfach (Supabase Studio).
+#  Das Frontend ist vorbereitet: AuthContext.signUp() setzt emailRedirectTo nur,
+#  wenn die Verifizierung aktiv ist (gesteuert über VITE_ENVIRONMENT), und die
+#  RegisterPage zeigt dann einen "Bitte E-Mail bestätigen"-Hinweis.
+# -----------------------------------------------------------------------------
+enable_confirmations = "env(SUPABASE_AUTH_ENABLE_CONFIRMATIONS)"
 
 [storage]
 enabled = true

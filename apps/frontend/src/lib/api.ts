@@ -28,7 +28,9 @@ export async function listMembers(): Promise<Member[]> {
 
 export async function updateMember(
   id: string,
-  patch: Partial<Pick<Member, "full_name" | "role" | "primary_instrument">>,
+  patch: Partial<
+    Pick<Member, "full_name" | "role" | "primary_instrument" | "active">
+  >,
 ): Promise<void> {
   const { error } = await supabase.from("members").update(patch).eq("id", id);
   if (error) throw error;

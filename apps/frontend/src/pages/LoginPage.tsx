@@ -1,22 +1,18 @@
 // ============================================================================
 //  LoginPage – Einstieg in Orgahub
-//  Bietet ein klassisches E-Mail/Passwort-Login sowie Schnellzugang-Buttons
-//  für die vier Demo-Personas aus dem Konzept.
+//  Klassisches E-Mail/Passwort-Login. Neue Mitglieder können über den
+//  Registrieren-Link ein Konto anlegen (siehe RegisterPage).
 // ============================================================================
 
 import { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 
-const DEMO_PERSONAS = [
-  { name: "Christian (Dirigent)", email: "christian@orgahub.demo" },
-  { name: "Sabine (MuKo)", email: "sabine@orgahub.demo" },
-  { name: "Thomas (Vorstand)", email: "thomas@orgahub.demo" },
-  { name: "Laura (Mitglied)", email: "laura@orgahub.demo" },
-];
+interface LoginPageProps {
+  /** Zur Registrierungs-Ansicht wechseln. */
+  onRegister: () => void;
+}
 
-const DEMO_PASSWORD = "orgahub123";
-
-export function LoginPage() {
+export function LoginPage({ onRegister }: LoginPageProps) {
   const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -82,27 +78,18 @@ export function LoginPage() {
           <button type="submit" className="btn-primary w-full" disabled={busy}>
             {busy ? "Anmelden …" : "Anmelden"}
           </button>
-        </form>
 
-        {/* Schnellzugang für die Demo-Personas */}
-        <div className="mt-6">
-          <p className="mb-2 text-center text-xs uppercase tracking-wide text-slate-400">
-            Demo-Zugänge (Passwort: {DEMO_PASSWORD})
+          <p className="text-center text-sm text-slate-500">
+            Noch kein Konto?{" "}
+            <button
+              type="button"
+              className="font-medium text-brand-700 hover:underline"
+              onClick={onRegister}
+            >
+              Jetzt registrieren
+            </button>
           </p>
-          <div className="grid grid-cols-2 gap-2">
-            {DEMO_PERSONAS.map((p) => (
-              <button
-                key={p.email}
-                type="button"
-                className="btn-ghost border border-slate-200 text-xs"
-                disabled={busy}
-                onClick={() => void handleLogin(p.email, DEMO_PASSWORD)}
-              >
-                {p.name}
-              </button>
-            ))}
-          </div>
-        </div>
+        </form>
       </div>
     </div>
   );

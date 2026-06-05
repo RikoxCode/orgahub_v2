@@ -15,7 +15,6 @@ import {
 import { listMembers, updateMember } from "../lib/api";
 import { PageHeader } from "../components/ui/PageHeader";
 import { Spinner } from "../components/ui/Spinner";
-import { RoleBadge } from "../components/ui/RoleBadge";
 
 export function MembersPage() {
   const [members, setMembers] = useState<Member[]>([]);
@@ -34,7 +33,7 @@ export function MembersPage() {
 
   async function handleChange(
     member: Member,
-    patch: Partial<Pick<Member, "role" | "primary_instrument">>,
+    patch: Partial<Pick<Member, "role" | "primary_instrument" | "active">>,
   ) {
     setSavingId(member.id);
     await updateMember(member.id, patch);
@@ -44,12 +43,22 @@ export function MembersPage() {
 
   if (loading) return <Spinner label="Mitglieder werden geladen …" />;
 
+  const pending = members.filter((m) => !m.active);
+
   return (
     <>
       <PageHeader
         title="Mitgliederverwaltung"
-        description="Rollen und Instrumentenregister der Vereinsmitglieder pflegen."
+        description="Neue Registrierungen aufnehmen sowie Rollen und Instrumentenregister pflegen."
       />
+
+      {pending.length > 0 && (
+        <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          {pending.length === 1
+            ? "1 neue Registrierung wartet auf Freischaltung."
+            : `${pending.length} neue Registrierungen warten auf Freischaltung.`}
+        </div>
+      )}
 
       <div className="card overflow-hidden p-0">
         <table className="w-full text-left text-sm">
@@ -59,7 +68,8 @@ export function MembersPage() {
               <th className="px-4 py-3">E-Mail</th>
               <th className="px-4 py-3">Rolle</th>
               <th className="px-4 py-3">Instrument</th>
-              <th className="px-4 py-3">Aktuelle Rolle</th>
+              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Aktion</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -104,7 +114,36 @@ export function MembersPage() {
                   </select>
                 </td>
                 <td className="px-4 py-3">
-                  <RoleBadge role={m.role} />
+                  {m.active ? (
+                    <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+                      Aktiv
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+                      Wartet
+                    </span>
+                  )}
+                </td>
+                <td className="px-4 py-3">
+                  {m.active ? (
+                    <button
+                      type="button"
+                      className="btn-ghost border border-slate-200 text-xs"
+                      disabled={savingId === m.id}
+                      onClick={() => void handleChange(m, { active: false })}
+                    >
+                      Sperren
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn-primary text-xs"
+                      disabled={savingId === m.id}
+                      onClick={() => void handleChange(m, { active: true })}
+                    >
+                      Aufnehmen
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}
